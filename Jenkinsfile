@@ -2,33 +2,27 @@ pipeline {
     agent any
 
     stages {
-
         stage('Checkout') {
             steps {
                 echo 'Checking out source code'
             }
         }
-
-        stage('Compile') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Compiling Java program'
-                bat 'javac HelloWorld.java'
+                bat 'docker build -t hello-app .'
             }
         }
-
         stage('Run') {
             steps {
-                echo 'Executing Java program'
-                bat 'java HelloWorld'
+                bat 'docker run --rm hello-app'
             }
         }
     }
 
     post {
         success {
-            echo 'Build Successful!'
+            echo 'Docker build and run succeeded!'
         }
-
         failure {
             echo 'Build Failed!'
         }
