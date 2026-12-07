@@ -1,9 +1,7 @@
-FROM eclipse-temurin:17-jre
+FROM python:3.11-slim
 
 WORKDIR /app
 
-COPY target/*.jar app.jar
+COPY hello.py .
 
-EXPOSE 8080
-
-ENTRYPOINT ["java", "-jar", "app.jar"]
+CMD ["python", "hello.py"]
